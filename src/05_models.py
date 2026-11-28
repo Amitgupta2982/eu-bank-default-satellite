@@ -43,7 +43,8 @@ def style(ax, axis="y"):
     ax.set_axisbelow(True)
 
 
-p = pd.read_csv(PROCESSED / "panel_eu_irb.csv", parse_dates=["quarter_end"])
+from db import load_panel
+p = load_panel()  # read from data/capstone.db (built by 00_build_db.py)
 p["fe"] = p.lei + "|" + p.exposure_class
 p["cell"] = p.lei + "|" + p.cpty_country + "|" + p.exposure_class
 for c in CLS:

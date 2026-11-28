@@ -43,7 +43,8 @@ c = c[c.cpty_country.isin(EU_EEA)]
 log.append(("Kept EU/EEA counterparty countries", len(c)))
 c = c[c.orig >= MIN_EXPOSURE_EUR_M]
 log.append((f"Removed near-empty books (original exposure < EUR {MIN_EXPOSURE_EUR_M:g} million)", len(c)))
-p = pd.read_csv(PROCESSED / "panel_eu_irb.csv", parse_dates=["quarter_end"])
+from db import load_panel
+p = load_panel()  # read from data/capstone.db (built by 00_build_db.py)
 log.append(("Analysis panel (after joins and lags)", len(p)))
 cc = p.dropna(subset=FEATS + ["d_der"])
 log.append(("Complete records for RQ1-RQ2 (d_der and all lagged inputs present)", len(cc)))
