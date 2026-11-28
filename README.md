@@ -39,7 +39,13 @@ See `reports/coverage.csv`, `reports/descriptives.csv` and `data/processed/data_
 │   ├── 02_build_panel.py        build data/processed/panel_eu_irb.csv
 │   ├── 03_eda_summary.py        coverage table, descriptives
 │   ├── 04_clean_eda.py          cleaning log, missing values, outliers, EDA figures
+│   ├── 00_build_db.py           load all data into SQLite (data/capstone.db) with analysis views
+│   ├── db.py                    read-only data-access layer used by every analysis script
 │   ├── 05_models.py             RQ1–RQ4 models, Diebold–Mariano and DeLong tests, SHAP
+│   ├── 06_final_analysis.py     challengers (Huber XGBoost, random forest, MLP), train/test metrics,
+│   │                            calibration, rolling origin, robustness; saves the production model
+│   ├── 07_score_quarter.py      deployment: quarterly batch scoring -> CSV + reports/dashboard.html
+│   ├── 08_architecture.py       architecture diagram
 │   └── sample_size.py           sample size calculation (final N = 9,278)
 └── reports/                     result tables (.csv, .json) and figures/
 ```
@@ -52,9 +58,13 @@ pip install -r requirements.txt
 cd src
 python 01_extract.py      # optional: re-downloads ~600 MB of EBA files and rebuilds data/interim
 python 02_build_panel.py  # builds the analysis panel from data/interim + data/raw
+python 00_build_db.py     # loads everything into data/capstone.db (tables + views)
 python 03_eda_summary.py  # coverage, descriptives
 python 04_clean_eda.py    # cleaning log, missing values, outliers, EDA figures
-python 05_models.py       # RQ1–RQ4 preliminary models and tests (seed 42)
+python 05_models.py       # RQ1–RQ4 core models and tests (seed 42)
+python 06_final_analysis.py  # final challengers, robustness, production model (models/)
+python 07_score_quarter.py   # score the newest quarter -> reports/early_warning_<date>.csv, dashboard.html
+python 08_architecture.py    # architecture figure
 python sample_size.py     # sample size table (final N = 9,278)
 ```
 
