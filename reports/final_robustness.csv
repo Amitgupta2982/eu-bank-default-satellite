@@ -1,0 +1,6 @@
+check,coef,se,p,n,clusters
+"RQ2 interaction, books >= EUR 10m",-0.0095,0.013,0.4724,11943,25
+"RQ1 d_unemp, core countries",0.005,0.0087,0.5765,12419,14
+"RQ2 interaction, core countries",-0.003,0.0267,0.9135,12419,14
+"RQ1 d_unemp, CEE countries",-0.046,0.0336,0.2008,1790,11
+"RQ2 interaction, CEE countries",0.0258,0.0565,0.657,1790,11

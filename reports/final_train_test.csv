@@ -1,0 +1,22 @@
+task,model,split,rmse,mae,auc,brier,precision,recall,f1,cutoff
+RQ3,No-change baseline,train,0.8982,0.3744,,,,,,
+RQ3,No-change baseline,test,0.8575,0.3542,,,,,,
+RQ3,Linear satellite (OLS),train,0.876,0.3875,,,,,,
+RQ3,Linear satellite (OLS),test,0.8505,0.3711,,,,,,
+RQ3,XGBoost regressor,train,0.8345,0.3683,,,,,,
+RQ3,XGBoost regressor,test,0.8487,0.3667,,,,,,
+RQ3,"XGBoost, Huber loss",train,0.8687,0.3641,,,,,,
+RQ3,"XGBoost, Huber loss",test,0.8506,0.3542,,,,,,
+RQ3,Random forest regressor,train,0.7878,0.3549,,,,,,
+RQ3,Random forest regressor,test,0.8459,0.3792,,,,,,
+RQ3,MLP regressor (deep learning),train,0.836,0.4041,,,,,,
+RQ3,MLP regressor (deep learning),test,0.859,0.4128,,,,,,
+RQ4,Naive: flag all,test,,,0.5,0.1711,0.2191,1.0,0.3594,
+RQ4,Logistic regression,train,,,0.6572,0.231,0.3203,0.4809,0.3845,0.5214
+RQ4,Logistic regression,test,,,0.6879,0.2378,0.3602,0.5728,0.4423,0.5214
+RQ4,XGBoost classifier,train,,,0.74,0.2109,0.3338,0.7133,0.4548,0.5023
+RQ4,XGBoost classifier,test,,,0.7192,0.2209,0.3356,0.712,0.4562,0.5023
+RQ4,Random forest classifier,train,,,0.8902,0.1491,0.4214,0.9136,0.5768,0.4208
+RQ4,Random forest classifier,test,,,0.7237,0.1881,0.3346,0.7057,0.4539,0.4208
+RQ4,MLP classifier (deep learning),train,,,0.6302,0.1588,0.2475,0.777,0.3754,0.1735
+RQ4,MLP classifier (deep learning),test,,,0.6493,0.1645,0.2395,0.9146,0.3796,0.1735
